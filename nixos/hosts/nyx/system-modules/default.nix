@@ -11,8 +11,8 @@
     ../../../modules/python.nix
     ../../../modules/npm.nix
     ../../../modules/tailscale.nix
- #   ../../../modules/wireguard.nix
-  #  ../../../modules/tailscale-wg-fix.nix
+    #   ../../../modules/wireguard.nix
+    #  ../../../modules/tailscale-wg-fix.nix
     ../../../modules/rust.nix
     #    ../../../modules/ollama.nix
     ../../../modules/flatpak.nix
@@ -20,7 +20,7 @@
     ../../../modules/keyring.nix
     ../../../modules/uwsm.nix
     ../../../modules/dotnet.nix
-#    ../../../modules/nvidia.nix # we on amd baby
+    #    ../../../modules/nvidia.nix # we on amd baby
     ../../../modules/zsh.nix
     ../../../modules/tablet.nix
     ../../../modules/env.nix
@@ -34,10 +34,10 @@
     ../../../modules/cmake.nix
     ../../../modules/pwn.nix
     ../../../modules/qt.nix
-#    ../../../modules/sdr.nix
-   ../../../modules/ida.nix
-#    ../../../modules/cache
-#    ../../../modules/cache/cachix.nix
+    #    ../../../modules/sdr.nix
+    ../../../modules/ida.nix
+    #    ../../../modules/cache
+    #    ../../../modules/cache/cachix.nix
     ../../../modules/sway.nix
     ../../../modules/kitty.nix
     ../../../modules/stylix.nix
@@ -45,18 +45,34 @@
     ../../../modules/niri.nix
   ];
   stylixConfig = {
-    enable   = true;
+    enable = true;
     # wallpaper = ../../../home-manager/config/wallpapers/yuriful.jpg;
-    wallpaper = ../../../home-manager/config/wallpapers/reidrawing.png;
-    duotone = false;
+    # wallpaper = ../../../home-manager/config/wallpapers/reidrawing.png;
+    wallpaper = ../../../home-manager/config/wallpapers/ichiki109.png;
+    duotone = true;
     fonts = {
       # monospace = { name = "Fira Code"; package = pkgs.fira-code; };
       # serif = { name = "Noto Serif"; package = pkgs.noto-fonts; };
-      # sansSerif = { 
-      serif = { name = "Pond Gramercy"; };
+      # sansSerif = {
+      sansSerif = {
+        package = pkgs.helvetica-neue-lt-std;
+        name = "Helvetica Neue LT Std";
+      };
+
+      serif = {
+        name = "Pond Gramercy";
+      };
+
       sizes.terminal = 12;
-      sway = { name = "Xanh Mono"; size = 8; };
-      i3status = { name = "Xanh Mono"; size = 10; };
+      sway = {
+        name = "Xanh Mono";
+        size = 8;
+      };
+
+      i3status = {
+        name = "Xanh Mono";
+        size = 10;
+      };
     };
   };
 
