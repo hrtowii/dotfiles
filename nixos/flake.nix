@@ -129,11 +129,8 @@
                   hostVars = hostVars;
                 };
                 users.${hostVars.username} = import hmUserFile;
-                backupFileExtension =
-                  "backup-"
-                  + pkgs.lib.readFile "${pkgs.runCommand "timestamp" {
-                    env.when = self.sourceInfo.lastModified;
-                  } "echo -n `date '+%Y%m%d%H%M%S'` > $out"}";
+                # Keep evaluation reproducible after garbage collection.
+                backupFileExtension = "backup-${toString self.sourceInfo.lastModified}";
               };
             }
           ]
@@ -284,13 +281,8 @@
                 hostVars = vars.darwin;
               };
               users.${vars.darwin.username} = import ./darwin-home/ibarahime.nix;
-              backupFileExtension =
-                "backup-"
-                +
-                  (nixpkgs.legacyPackages.${vars.darwin.system}).lib.readFile
-                    "${(nixpkgs.legacyPackages.${vars.darwin.system}).runCommand "timestamp" {
-                      env.when = self.sourceInfo.lastModified;
-                    } "echo -n `date '+%Y%m%d%H%M%S'` > $out"}";
+              # Use source metadata instead of a build-time timestamp.
+              backupFileExtension = "backup-${toString self.sourceInfo.lastModified}";
             };
           }
         ];

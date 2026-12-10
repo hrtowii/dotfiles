@@ -10,9 +10,9 @@
 
   config = lib.mkIf config.rust.enable {
     environment.systemPackages = with pkgs; [
-      rustc
-      # rustup
-      cargo
+      # rustc
+      rustup
+      # cargo
       cargo-edit
       cargo-watch
       rustfmt

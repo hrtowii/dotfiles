@@ -19,7 +19,7 @@ in
       unsetopt EXTENDEDGLOB
     '';
 
-    initExtra = ''
+    initContent = ''
       typeset -g POWERLEVEL9K_INSTANT_PROMPT=off
 
       # Make the native arm64 Homebrew at /opt/homebrew win over the
